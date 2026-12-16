@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+
+<BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ucakrezervasyon.HesabimController">
+    <top>
+        <HBox styleClass="header">
+            <Label text="SkyWay" styleClass="header-logo"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Ana Sayfa" styleClass="header-link" onAction="#anaSayfayaDon"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="30" style="-fx-padding: 30;">
+
+            <!-- SOL PANEL: Profil Bilgileri -->
+            <VBox spacing="15" prefWidth="300" styleClass="card" style="-fx-padding: 25; -fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+                <Label text="Kişisel Bilgilerim" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #101D35; -fx-border-bottom-color: #E2E8F0; -fx-border-bottom-width: 2; -fx-padding: 0 0 10 0;"/>
+
+                <Label text="Ad Soyad:" styleClass="form-label" style="-fx-text-fill: #68758A;"/>
+                <Label fx:id="lblAdSoyad" text="Yükleniyor..." style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                <Label text="E-Posta Adresi:" styleClass="form-label" style="-fx-text-fill: #68758A;"/>
+                <Label fx:id="lblEposta" text="Yükleniyor..." style="-fx-font-size: 16px;"/>
+
+                <Label text="Cep Telefonu:" styleClass="form-label" style="-fx-text-fill: #68758A;"/>
+                <Label fx:id="lblTelefon" text="Yükleniyor..." style="-fx-font-size: 16px;"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label text="SkyWay Miles: 450 Puan" style="-fx-font-size: 14px; -fx-text-fill: #248A60; -fx-font-weight: bold; -fx-alignment: center;"/>
+            </VBox>
+
+            <!-- SAĞ PANEL: Seyahat Tablosu -->
+            <VBox spacing="15" HBox.hgrow="ALWAYS" styleClass="card" style="-fx-padding: 25; -fx-background-color: white;">
+                <Label text="Seyahatlerim" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+
+                <TableView fx:id="tableSeyahatler" VBox.vgrow="ALWAYS" style="-fx-font-size: 14px;">
+                    <columns>
+                        <TableColumn fx:id="colPnr" text="PNR No" prefWidth="100"/>
+                        <TableColumn fx:id="colRota" text="Güzergah" prefWidth="200"/>
+                        <TableColumn fx:id="colTarih" text="Tarih / Saat" prefWidth="200"/>
+                        <TableColumn fx:id="colDurum" text="Durum" prefWidth="120"/>
+                    </columns>
+                </TableView>
+
+                <HBox alignment="CENTER_RIGHT">
+                    <Button text="Seçili Bileti İptal Et" style="-fx-background-color: #D64545; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand;" onAction="#biletIptalEt"/>
+                </HBox>
+            </VBox>
+
+        </HBox>
+    </center>
+</BorderPane>

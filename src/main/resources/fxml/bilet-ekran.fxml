@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ucakrezervasyon.BiletController" style="-fx-background-color: linear-gradient(to bottom right, #101D35, #1C4E80 60%, #19B8C7);">
+    <top>
+        <HBox styleClass="header">
+            <Label text="✈ SkyWay" styleClass="header-logo"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Rezervasyonlarım" styleClass="header-link" onAction="#rezervasyonlaraGit"/>
+            <Button text="Ana Sayfa" styleClass="header-link" onAction="#anaSayfayaDon"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent;">
+            <VBox spacing="22" alignment="TOP_CENTER" style="-fx-padding: 30;">
+                <Label text="✓ İşlem Başarılı! İyi Uçuşlar Dileriz." style="-fx-font-size: 26px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+                <VBox maxWidth="680" style="-fx-background-color: white; -fx-background-radius: 18; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.35), 30, 0, 0, 12);">
+
+                    <HBox alignment="CENTER_LEFT" style="-fx-background-color: #101D35; -fx-background-radius: 18 18 0 0; -fx-padding: 16 28 16 28;">
+                        <Label text="✈  SKYWAY BOARDING PASS" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #19B8C7;"/>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblBiletNo" text="Bilet No: " style="-fx-font-size: 13px; -fx-text-fill: #CBD5E1;"/>
+                    </HBox>
+
+                    <VBox alignment="CENTER" spacing="4" style="-fx-padding: 24 28 14 28;">
+                        <Label text="GÜZERGAH" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                        <Label fx:id="lblRota" text="-" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                    </VBox>
+
+                    <Separator style="-fx-padding: 0 28 0 28;"/>
+
+                    <GridPane hgap="30" vgap="18" style="-fx-padding: 22 28 22 28;">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="YOLCU" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                            <Label fx:id="lblYolcuAd" text="-" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                        </VBox>
+                        <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="TARİH / SAAT" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                            <Label fx:id="lblTarih" text="-" style="-fx-font-size: 17px; -fx-text-fill: #101D35;"/>
+                        </VBox>
+
+                        <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="UÇUŞ NO" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                            <Label fx:id="lblUcusNo" text="-" style="-fx-font-size: 17px; -fx-text-fill: #101D35;"/>
+                        </VBox>
+                        <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="KOLTUK" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                            <Label fx:id="lblKoltuk" text="-" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #19B8C7;"/>
+                        </VBox>
+
+                        <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                            <Label text="PNR NO" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                            <Label fx:id="lblPnr" text="-" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                        </VBox>
+                        <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                            <Label text="BAGAJ" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                            <Label fx:id="lblBagaj" text="-" style="-fx-font-size: 17px; -fx-text-fill: #101D35;"/>
+                        </VBox>
+                    </GridPane>
+
+                    <HBox alignment="CENTER_LEFT" style="-fx-background-color: #F0FAF6; -fx-background-radius: 0 0 18 18; -fx-padding: 16 28 16 28;">
+                        <Label text="Ödenen Tutar" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #68758A;"/>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblTutar" text="-" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #248A60;"/>
+                    </HBox>
+                </VBox>
+
+                <HBox spacing="18" alignment="CENTER">
+                    <Button text="Yeni Bilet Al" onAction="#anaSayfayaDon" style="-fx-background-color: rgba(255,255,255,0.15); -fx-border-color: white; -fx-border-radius: 8; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 12 24 12 24; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    <Button text="Rezervasyonlarımı Görüntüle" styleClass="btn-primary" onAction="#rezervasyonlaraGit" style="-fx-font-size: 15px; -fx-padding: 12 28 12 28; -fx-background-radius: 8;"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

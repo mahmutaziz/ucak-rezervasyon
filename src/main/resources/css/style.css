@@ -1,0 +1,75 @@
+/* Genel Arka Plan ve Yazı Tipi */
+.root {
+    -fx-background-color: #F4F7FB;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Üst Menü (Header) */
+.header {
+    -fx-background-color: #101D35;
+    -fx-padding: 15 30 15 30;
+    -fx-spacing: 20;
+    -fx-alignment: center-left;
+}
+
+.header-logo {
+    -fx-text-fill: #19B8C7;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.header-link {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.header-link:hover {
+    -fx-text-fill: #19B8C7;
+}
+
+/* Beyaz Modern Kart Tasarımı */
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 15, 0, 0, 5);
+    -fx-padding: 40;
+}
+
+/* Başlıklar ve Etiketler */
+.hero-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #101D35;
+}
+
+.form-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #68758A;
+    -fx-font-weight: bold;
+}
+
+/* Form Elemanları */
+.combo-box, .date-picker {
+    -fx-background-color: #F4F7FB;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 14px;
+    -fx-padding: 5;
+}
+
+/* Birincil Buton (Turkuaz) */
+.btn-primary {
+    -fx-background-color: #19B8C7;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-padding: 10 30 10 30;
+}
+.btn-primary:hover {
+    -fx-background-color: #159ba8;
+}

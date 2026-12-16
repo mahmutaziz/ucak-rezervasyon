@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ucakrezervasyon.AnaEkranController">
+
+    <!-- Üst Menü -->
+    <top>
+        <HBox styleClass="header">
+            <Label text="✈ SkyWay" styleClass="header-logo"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Ana Sayfa" styleClass="header-link"/>
+            <Button text="Rezervasyonlarım" styleClass="header-link" onAction="#rezervasyonlarimaGit"/>
+        </HBox>
+    </top>
+
+    <!-- Orta İçerik -->
+    <center>
+        <StackPane style="-fx-background-color: linear-gradient(to bottom right, #101D35, #1C4E80 55%, #19B8C7);">
+            <VBox alignment="CENTER" spacing="34" maxWidth="980">
+
+                <!-- Başlık -->
+                <VBox alignment="CENTER" spacing="10">
+                    <Label text="Gökyüzüne açıl ✈" style="-fx-font-size: 46px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="Türkiye'nin her noktasına en uygun uçuşları saniyeler içinde bul." style="-fx-font-size: 17px; -fx-text-fill: #CFE8F3;"/>
+                </VBox>
+
+                <!-- Arama Kartı -->
+                <VBox spacing="22" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-background-radius: 20; -fx-padding: 34 38 38 38; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.35), 35, 0, 0, 14);">
+                    <Label text="Bir sonraki yolculuğun neresi?" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+
+                    <HBox spacing="16" alignment="BOTTOM_LEFT">
+                        <!-- Kalkış -->
+                        <VBox spacing="7" HBox.hgrow="ALWAYS">
+                            <Label text="🛫  Nereden" styleClass="form-label"/>
+                            <ComboBox fx:id="cmbKalkis" maxWidth="Infinity" prefHeight="48" promptText="Şehir Seçin"/>
+                        </VBox>
+
+                        <!-- Varış -->
+                        <VBox spacing="7" HBox.hgrow="ALWAYS">
+                            <Label text="🛬  Nereye" styleClass="form-label"/>
+                            <ComboBox fx:id="cmbVaris" maxWidth="Infinity" prefHeight="48" promptText="Şehir Seçin"/>
+                        </VBox>
+
+                        <!-- Tarih -->
+                        <VBox spacing="7" HBox.hgrow="ALWAYS">
+                            <Label text="📅  Gidiş Tarihi" styleClass="form-label"/>
+                            <DatePicker fx:id="dpTarih" maxWidth="Infinity" prefHeight="48" promptText="Tarih Seçin"/>
+                        </VBox>
+
+                        <!-- Arama Butonu -->
+                        <Button text="Uçuş Ara" styleClass="btn-primary" minWidth="150" prefHeight="48" onAction="#ucusAraTiklandi"/>
+                    </HBox>
+
+                    <Label text="💡 Takvimde yeşil yanan günlerde seçtiğin rotada uçuş var." style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                </VBox>
+
+                <!-- Avantajlar -->
+                <HBox spacing="20" alignment="CENTER">
+                    <VBox spacing="6" alignment="CENTER" HBox.hgrow="ALWAYS" style="-fx-background-color: rgba(255,255,255,0.12); -fx-background-radius: 14; -fx-padding: 18;">
+                        <Label text="💺" style="-fx-font-size: 30px;"/>
+                        <Label text="Koltuğunu Sen Seç" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="Uçak haritasından anında" style="-fx-font-size: 13px; -fx-text-fill: #CFE8F3;"/>
+                    </VBox>
+                    <VBox spacing="6" alignment="CENTER" HBox.hgrow="ALWAYS" style="-fx-background-color: rgba(255,255,255,0.12); -fx-background-radius: 14; -fx-padding: 18;">
+                        <Label text="🎫" style="-fx-font-size: 30px;"/>
+                        <Label text="Hızlı Bilet" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="PNR kodunla kolay takip" style="-fx-font-size: 13px; -fx-text-fill: #CFE8F3;"/>
+                    </VBox>
+                    <VBox spacing="6" alignment="CENTER" HBox.hgrow="ALWAYS" style="-fx-background-color: rgba(255,255,255,0.12); -fx-background-radius: 14; -fx-padding: 18;">
+                        <Label text="🧳" style="-fx-font-size: 30px;"/>
+                        <Label text="Bagaj Seçenekleri" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="İhtiyacına göre ekle" style="-fx-font-size: 13px; -fx-text-fill: #CFE8F3;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

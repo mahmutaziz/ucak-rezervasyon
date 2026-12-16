@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+
+<BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ucakrezervasyon.UcusController" style="-fx-background-color: #F4F7FB;">
+
+    <top>
+        <VBox>
+            <HBox styleClass="header">
+                <Label text="✈ SkyWay" styleClass="header-logo"/>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="İptal Et / Çıkış" styleClass="header-link" onAction="#geriDon"/>
+            </HBox>
+            <VBox spacing="6" style="-fx-padding: 26 40 26 40; -fx-background-color: linear-gradient(to right, #1C4E80, #19B8C7);">
+                <Label text="Uygun Uçuşlar" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label text="Lütfen listelenen seferlerden birini seçin, ardından koltuğunu belirle." style="-fx-font-size: 15px; -fx-text-fill: #E6F6F9;"/>
+            </VBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding: 28 40 28 40;">
+            <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 14; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.10), 18, 0, 0, 6);">
+                <TableView fx:id="tableUcuslar" VBox.vgrow="ALWAYS" fixedCellSize="44" style="-fx-font-size: 15px; -fx-background-color: transparent;">
+                    <placeholder>
+                        <Label text="Gösterilecek uçuş yok" style="-fx-text-fill: #68758A; -fx-font-size: 15px;"/>
+                    </placeholder>
+                    <columns>
+                        <TableColumn text="Uçuş No" prefWidth="120">
+                            <cellValueFactory><PropertyValueFactory property="ucusNo" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Kalkış Şehri" prefWidth="180">
+                            <cellValueFactory><PropertyValueFactory property="kalkisSehri" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Varış Şehri" prefWidth="180">
+                            <cellValueFactory><PropertyValueFactory property="varisSehri" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Tarih ve Saat" prefWidth="250">
+                            <cellValueFactory><PropertyValueFactory property="tarihSaat" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Başlangıç Fiyatı (TL)" prefWidth="180">
+                            <cellValueFactory><PropertyValueFactory property="temelFiyat" /></cellValueFactory>
+                        </TableColumn>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Button text="← Yeni Arama Yap" onAction="#geriDon" style="-fx-background-color: white; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-text-fill: #475569; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 12 24 12 24; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                <Button text="Koltuk Seçimine İlerle →" styleClass="btn-primary" onAction="#koltukSecimineGit" style="-fx-font-size: 15px; -fx-padding: 12 28 12 28; -fx-background-radius: 8;"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

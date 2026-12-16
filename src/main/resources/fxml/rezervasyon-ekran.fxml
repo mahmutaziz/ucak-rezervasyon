@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+
+<BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ucakrezervasyon.RezervasyonController">
+    <top>
+        <HBox styleClass="header">
+            <Label text="SkyWay" styleClass="header-logo"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Ana Sayfa" styleClass="header-link" onAction="#anaSayfayaDon"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding: 30;">
+            <Label text="Rezervasyonlarım" styleClass="hero-title"/>
+
+            <TableView fx:id="tableRezervasyonlar" VBox.vgrow="ALWAYS" style="-fx-font-size: 14px;">
+                <columns>
+                    <TableColumn text="PNR No" prefWidth="120">
+                        <cellValueFactory><PropertyValueFactory property="rezervasyonNo" /></cellValueFactory>
+                    </TableColumn>
+                    <!-- Sütunları özelleştirmek için PropertyValueFactory yerine Controller'da dolduracağız -->
+                    <TableColumn fx:id="colYolcu" text="Yolcu" prefWidth="180"/>
+                    <TableColumn fx:id="colUcus" text="Güzergah" prefWidth="200"/>
+                    <TableColumn fx:id="colTarih" text="Tarih" prefWidth="180"/>
+                    <TableColumn fx:id="colFiyat" text="Tutar (TL)" prefWidth="100"/>
+                    <TableColumn fx:id="colDurum" text="Durum" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Button text="Seçili Rezervasyonu İptal Et" style="-fx-background-color: #D64545; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10 20 10 20; -fx-background-radius: 6; -fx-cursor: hand;" onAction="#iptalEtTiklandi"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

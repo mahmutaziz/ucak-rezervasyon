@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ucakrezervasyon.YolcuController">
+    <top>
+        <HBox styleClass="header">
+            <Label text="SkyWay" styleClass="header-logo"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="İptal Et" styleClass="header-link" onAction="#anaSayfayaDon"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" alignment="TOP_CENTER" style="-fx-padding: 30;">
+            <Label text="Yolcu ve İletişim Bilgileri" styleClass="hero-title"/>
+
+            <HBox spacing="10" alignment="CENTER" style="-fx-background-color: #E2E8F0; -fx-padding: 10; -fx-background-radius: 8;">
+                <Label fx:id="lblUzet" text="Özet Yükleniyor..." style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #101D35;"/>
+            </HBox>
+
+            <GridPane hgap="15" vgap="15" alignment="CENTER" styleClass="card">
+                <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+                <Label text="Adınız:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="form-label"/>
+                <TextField fx:id="txtAd" promptText="Adınız" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250"/>
+
+                <Label text="Soyadınız:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="form-label"/>
+                <TextField fx:id="txtSoyad" promptText="Soyadınız" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="T.C. / Pasaport No:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="form-label"/>
+                <TextField fx:id="txtKimlik" promptText="11 Haneli Kimlik No" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="E-Posta:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="form-label"/>
+                <TextField fx:id="txtEposta" promptText="ornek@mail.com" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Label text="Telefon:" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="form-label"/>
+                <TextField fx:id="txtTelefon" promptText="05XX XXX XX XX" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <Label text="Bagaj Seçimi:" GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="form-label"/>
+                <ComboBox fx:id="cmbBagaj" promptText="Bagajınızı Seçiniz" GridPane.columnIndex="1" GridPane.rowIndex="5" prefWidth="250"/>
+            </GridPane>
+
+            <Button text="Ödemeyi Tamamla ve Bilet Kes" styleClass="btn-primary" style="-fx-padding: 15 40 15 40; -fx-font-size: 18px;" onAction="#rezervasyonTamamla"/>
+        </VBox>
+    </center>
+</BorderPane>
